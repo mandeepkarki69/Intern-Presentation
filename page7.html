@@ -372,36 +372,7 @@
         </div>
     </div>
 
-    <script>
-        // Trigger slide-in animation on load
-        window.addEventListener('load', () => {
-            document.getElementById('slideContainer').classList.add('slide-in');
-        });
-
-        document.addEventListener('keydown', function (event) {
-            const container = document.getElementById('slideContainer');
-
-            // Check for Right Arrow key (Next Page)
-            if (event.key === 'ArrowRight') {
-                container.classList.remove('slide-in');
-                container.classList.add('slide-out-left');
-
-                setTimeout(() => {
-                    window.location.href = 'page8.html'; // Assuming page 8 exists or will be created
-                }, 600);
-            }
-
-            // Check for Left Arrow key (Previous Page)
-            if (event.key === 'ArrowLeft') {
-                container.classList.remove('slide-in');
-                container.classList.add('slide-out-right');
-
-                setTimeout(() => {
-                    window.location.href = 'page6.html';
-                }, 600);
-            }
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 
 </html>

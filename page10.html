@@ -199,32 +199,7 @@
             </div>
         </div>
     </div>
-    <script>
-        // Trigger slide-in animation on load
-        window.addEventListener('load', () => {
-            document.getElementById('slideContainer').classList.add('slide-in');
-        });
-
-        document.addEventListener('keydown', function (event) {
-            // Block Right Arrow (Last Slide)
-            if (event.key === 'ArrowRight') {
-                event.preventDefault();
-                // Optional: Shake effect or visual feedback that it's the end
-                return;
-            }
-
-            // Left Arrow (Previous Page)
-            if (event.key === 'ArrowLeft') {
-                const container = document.getElementById('slideContainer');
-                container.classList.remove('slide-in');
-                container.classList.add('slide-out-right');
-
-                setTimeout(() => {
-                    window.location.href = 'page9.html';
-                }, 600);
-            }
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 
 </html>

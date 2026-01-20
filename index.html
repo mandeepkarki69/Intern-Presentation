@@ -29,11 +29,20 @@
             background: white;
             overflow: hidden;
             transition: transform 0.6s ease-in-out;
+            transform: translateX(100%);
         }
 
         /* Transition class for exiting the page */
-        .slide-out {
+        .slide-in {
+            transform: translateX(0);
+        }
+
+        .slide-out-left {
             transform: translateX(-100%);
+        }
+
+        .slide-out-right {
+            transform: translateX(100%);
         }
 
         .left-panel {
@@ -169,22 +178,7 @@
         </div>
     </div>
 
-    <script>
-        document.addEventListener('keydown', function (event) {
-            // Check for Right Arrow key
-            if (event.key === 'ArrowRight') {
-                const container = document.getElementById('slideContainer');
-
-                // Add slide-out class
-                container.classList.add('slide-out');
-
-                // Wait for transition to complete then navigate
-                setTimeout(() => {
-                    window.location.href = 'page2.html';
-                }, 600); // Matches the css transition time
-            }
-        });
-    </script>
+    <script src="script.js"></script>
 
 </body>
 
