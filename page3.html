@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Objectives of Internship</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: white;
+            overflow: hidden;
+            padding: 4rem 5rem;
+            box-sizing: border-box;
+            transition: transform 0.6s ease-in-out;
+            transform: translateX(100%);
+            /* Start from the right for slide-in */
+        }
+
+        /* Class to slide into view */
+        .slide-in {
+            transform: translateX(0);
+        }
+
+        /* Class to slide out to the left */
+        .slide-out-left {
+            transform: translateX(-100%);
+        }
+
+        /* Class to slide out to the right (going back) */
+        .slide-out-right {
+            transform: translateX(100%);
+        }
+
+        .header-section {
+            margin-bottom: 3rem;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            color: #64748B;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            flex: 1;
+            z-index: 10;
+        }
+
+        .objective-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #E2E8F0;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .objective-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #02569B;
+            /* Flutter Blue */
+        }
+
+        .objective-card:nth-child(even):before {
+            background-color: #03DAC6;
+            /* Flutter Teal */
+        }
+
+        .icon-wrapper {
+            width: 48px;
+            height: 48px;
+            background-color: #F0F9FF;
+            color: #02569B;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .objective-card:nth-child(even) .icon-wrapper {
+            background-color: #E0F2F1;
+            /* Teal tint */
+            color: #00897B;
+        }
+
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #334155;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            font-size: 0.9rem;
+            color: #64748B;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        /* Decorative Elements */
+        .bg-circle {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background-color: #F1F5F9;
+            z-index: 1;
+        }
+
+        .circle-1 {
+            top: -200px;
+            right: -200px;
+            opacity: 0.5;
+        }
+
+        .circle-2 {
+            bottom: -300px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            border: 2px solid #E2E8F0;
+            background: transparent;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container" id="slideContainer">
+        <!-- Background Elements -->
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <!-- Header -->
+        <div class="header-section">
+            <div>
+                <h1 class="section-title">Objectives of Internship</h1>
+                <p class="section-subtitle">Core goals aimed at academic fulfillment and professional development</p>
+            </div>
+            <div class="text-gray-400">
+                <i class="fa-solid fa-bullseye text-4xl opacity-20"></i>
+            </div>
+        </div>
+        <!-- Objectives Grid -->
+        <div class="objectives-grid">
+            <!-- Objective 1 -->
+            <div class="objective-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h3 class="card-title">Practical Knowledge</h3>
+                <p class="card-text">Gain hands-on experience in frontend and mobile application development using the
+                    Flutter framework and Dart.</p>
+            </div>
+            <!-- Objective 2 -->
+            <div class="objective-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+                <h3 class="card-title">Mobile Ecosystem</h3>
+                <p class="card-text">Understand the critical role and impact of mobile applications in today’s digital
+                    society and user engagement.</p>
+            </div>
+            <!-- Objective 3 -->
+            <div class="objective-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-users-gear"></i>
+                </div>
+                <h3 class="card-title">Professional Skills</h3>
+                <p class="card-text">Develop essential soft skills including teamwork, effective communication, and
+                    efficient time management in a workplace.</p>
+            </div>
+            <!-- Objective 4 -->
+            <div class="objective-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                </div>
+                <h3 class="card-title">Standards &amp; Principles</h3>
+                <p class="card-text">Learn industry-standard coding practices, conventions, and modern UI/UX design
+                    principles for scalable apps.</p>
+            </div>
+            <!-- Objective 5 -->
+            <div class="objective-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-puzzle-piece"></i>
+                </div>
+                <h3 class="card-title">Problem Solving</h3>
+                <p class="card-text">Enhance technical, conceptual, and problem-solving skills by tackling real
+                    challenges during project work.</p>
+            </div>
+            <!-- Objective 6 -->
+            <div class="objective-card">
+                <div class="icon-wrapper">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+                <h3 class="card-title">Organizational Insight</h3>
+                <p class="card-text">Gain deep insight into organizational culture, professional workflows, and the
+                    complete software development lifecycle.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Trigger slide-in animation on load
+        window.addEventListener('load', () => {
+            document.getElementById('slideContainer').classList.add('slide-in');
+        });
+
+        document.addEventListener('keydown', function (event) {
+            const container = document.getElementById('slideContainer');
+
+            // Check for Right Arrow key (Next Page)
+            if (event.key === 'ArrowRight') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-left');
+
+                setTimeout(() => {
+                    window.location.href = 'page4.html'; // Assuming page 4 exists or will be created
+                }, 600);
+            }
+
+            // Check for Left Arrow key (Previous Page)
+            if (event.key === 'ArrowLeft') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-right');
+
+                setTimeout(() => {
+                    window.location.href = 'page2.html';
+                }, 600);
+            }
+        });
+    </script>
+</body>
+
+</html>

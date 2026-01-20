@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Organization Overview: Websoft Technology Pvt. Ltd</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            padding: 3rem 4rem;
+            box-sizing: border-box;
+            position: relative;
+            transition: transform 0.6s ease-in-out;
+            transform: translateX(100%);
+            /* Start from the right for slide-in */
+        }
+
+        /* Class to slide into view */
+        .slide-in {
+            transform: translateX(0);
+        }
+
+        /* Class to slide out to the left */
+        .slide-out-left {
+            transform: translateX(-100%);
+        }
+
+        /* Class to slide out to the right (going back) */
+        .slide-out-right {
+            transform: translateX(100%);
+        }
+
+        /* Decorative Elements */
+        .decor-circle {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .decor-1 {
+            width: 300px;
+            height: 300px;
+            background: #E0F2FE;
+            top: -100px;
+            right: -50px;
+            opacity: 0.6;
+        }
+
+        .decor-2 {
+            width: 200px;
+            height: 200px;
+            background: #F0FDFA;
+            bottom: -50px;
+            left: -50px;
+            opacity: 0.6;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 2rem;
+            z-index: 10;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            color: #64748B;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: flex;
+            gap: 3rem;
+            flex: 1;
+            z-index: 10;
+        }
+
+        /* Left Column: About & Strategy */
+        .left-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .info-block {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #E2E8F0;
+        }
+
+        .block-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .block-icon {
+            width: 36px;
+            height: 36px;
+            background: #EFF6FF;
+            color: #02569B;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+        }
+
+        .block-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #334155;
+            margin: 0;
+        }
+
+        .block-text {
+            color: #64748B;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Right Column: Services & Tech */
+        .right-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .service-item {
+            background: #F8FAFC;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+        }
+
+        .service-icon {
+            color: #03DAC6;
+            margin-right: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .service-text {
+            font-weight: 600;
+            color: #475569;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tech-badge {
+            background: #F1F5F9;
+            color: #475569;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+        }
+
+        .tech-badge i {
+            margin-right: 0.5rem;
+            color: #64748B;
+        }
+
+        .reach-section {
+            background: #F0FDFA;
+            border: 1px solid #CCFBF1;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .reach-icon {
+            color: #0D9488;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container" id="slideContainer">
+        <!-- Decor -->
+        <div class="decor-circle decor-1"></div>
+        <div class="decor-circle decor-2"></div>
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1 class="title">Websoft Technology Pvt. Ltd</h1>
+                <p class="subtitle">Overview of the Organization</p>
+            </div>
+            <div class="text-4xl text-blue-800 opacity-20">
+                <i class="fa-solid fa-building"></i>
+            </div>
+        </div>
+        <!-- Content -->
+        <div class="content-grid">
+            <!-- Left Column -->
+            <div class="left-col">
+                <!-- About -->
+                <div class="info-block">
+                    <div class="block-header">
+                        <div class="block-icon"><i class="fa-solid fa-info"></i></div>
+                        <h3 class="block-title">About the Company</h3>
+                    </div>
+                    <p class="block-text">A leading Nepal-based technology company specializing in digital solutions,
+                        committed to offering innovative, high-quality software to help businesses streamline operations
+                        and improve engagement.</p>
+                </div>
+                <!-- Mission & Vision -->
+                <div class="info-block" style="flex: 1;">
+                    <div class="block-header">
+                        <div class="block-icon"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3 class="block-title">Strategy</h3>
+                    </div>
+                    <div class="mb-4">
+                        <p class="text-sm font-bold text-blue-800 mb-1 uppercase tracking-wide">Mission</p>
+                        <p class="block-text">Provide state-of-the-art digital solutions to drive business growth and
+                            empower companies with technology for long-term success.</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold text-teal-700 mb-1 uppercase tracking-wide">Vision</p>
+                        <p class="block-text">To be Nepal's number one IT company, recognized for outstanding services
+                            and bridging the gap between technology and people's needs.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column -->
+            <div class="right-col">
+                <!-- Services -->
+                <div class="info-block">
+                    <div class="block-header">
+                        <div class="block-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3 class="block-title">Services Offered</h3>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-item">
+                            <i class="fa-solid fa-code service-icon"></i>
+                            <p class="service-text">Web Development</p>
+                        </div>
+                        <div class="service-item">
+                            <i class="fa-solid fa-mobile-screen service-icon"></i>
+                            <p class="service-text">Mobile Apps</p>
+                        </div>
+                        <div class="service-item">
+                            <i class="fa-solid fa-bullhorn service-icon"></i>
+                            <p class="service-text">Digital Marketing</p>
+                        </div>
+                        <div class="service-item">
+                            <i class="fa-solid fa-chalkboard-user service-icon"></i>
+                            <p class="service-text">Training &amp; Internship</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Tools & Tech -->
+                <div class="info-block">
+                    <div class="block-header">
+                        <div class="block-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <h3 class="block-title">Tools &amp; Infrastructure</h3>
+                    </div>
+                    <div class="tech-stack">
+                        <div class="tech-badge"><i class="fa-solid fa-laptop-code"></i> VS Code / JetBrains</div>
+                        <div class="tech-badge"><i class="fa-brands fa-js"></i> JS / TS / React</div>
+                        <div class="tech-badge"><i class="fa-brands fa-php"></i> PHP / Laravel</div>
+                        <div class="tech-badge"><i class="fa-brands fa-python"></i> Python</div>
+                        <div class="tech-badge"><i class="fa-solid fa-database"></i> MySQL / MongoDB</div>
+                        <div class="tech-badge"><i class="fa-brands fa-git-alt"></i> Git / GitHub</div>
+                        <div class="tech-badge"><i class="fa-brands fa-figma"></i> Figma / Adobe XD</div>
+                        <div class="tech-badge"><i class="fa-brands fa-jira"></i> Jira / Trello</div>
+                    </div>
+                </div>
+                <!-- Business Reach -->
+                <div class="reach-section">
+                    <i class="fa-solid fa-map-location-dot reach-icon"></i>
+                    <div>
+                        <p class="font-bold text-teal-900 m-0 text-sm uppercase">Business Reach</p>
+                        <p class="text-teal-800 text-sm m-0 mt-1">Serving clients in Pokhara, Kathmandu, and across
+                            major regions of Nepal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Trigger slide-in animation on load
+        window.addEventListener('load', () => {
+            document.getElementById('slideContainer').classList.add('slide-in');
+        });
+
+        document.addEventListener('keydown', function (event) {
+            const container = document.getElementById('slideContainer');
+
+            // Check for Right Arrow key (Next Page)
+            if (event.key === 'ArrowRight') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-left');
+
+                setTimeout(() => {
+                    window.location.href = 'page5.html'; // Assuming page 5 exists or will be created
+                }, 600);
+            }
+
+            // Check for Left Arrow key (Previous Page)
+            if (event.key === 'ArrowLeft') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-right');
+
+                setTimeout(() => {
+                    window.location.href = 'page3.html';
+                }, 600);
+            }
+        });
+    </script>
+</body>
+
+</html>

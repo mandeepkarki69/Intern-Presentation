@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Recommendations &amp; Future Prospects</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            padding: 2.5rem 4rem;
+            box-sizing: border-box;
+            position: relative;
+            transition: transform 0.6s ease-in-out;
+            transform: translateX(100%);
+            /* Start from the right for slide-in */
+        }
+
+        /* Class to slide into view */
+        .slide-in {
+            transform: translateX(0);
+        }
+
+        /* Class to slide out to the left */
+        .slide-out-left {
+            transform: translateX(-100%);
+        }
+
+        /* Class to slide out to the right (going back) */
+        .slide-out-right {
+            transform: translateX(100%);
+        }
+
+        /* Decorative Elements */
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+            opacity: 0.05;
+        }
+
+        .circle-1 {
+            width: 300px;
+            height: 300px;
+            background: #02569B;
+            top: -100px;
+            right: -50px;
+        }
+
+        .circle-2 {
+            width: 200px;
+            height: 200px;
+            background: #03DAC6;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 2rem;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 1rem;
+        }
+
+        .title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            color: #64748B;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Main Grid Layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            flex: 1;
+            z-index: 10;
+            height: 100%;
+        }
+
+        /* Recommendation Cards */
+        .rec-card {
+            background: white;
+            border-radius: 1rem;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+            height: 100%;
+        }
+
+        .rec-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Card Header Styles */
+        .card-header {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .card-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+
+        /* Card Body */
+        .card-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .check-icon {
+            margin-top: 0.25rem;
+            margin-right: 0.75rem;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .item-text {
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Specific Styles per Card Type */
+
+        /* Organization Card (Blue) */
+        .card-org {
+            border: 1px solid #BFDBFE;
+        }
+
+        .header-org {
+            background-color: #EFF6FF;
+            color: #1E40AF;
+        }
+
+        .icon-org {
+            color: #2563EB;
+        }
+
+        .check-org {
+            color: #3B82F6;
+        }
+
+        /* Future Interns Card (Teal) */
+        .card-intern {
+            border: 1px solid #99F6E4;
+        }
+
+        .header-intern {
+            background-color: #F0FDFA;
+            color: #0F766E;
+        }
+
+        .icon-intern {
+            color: #0D9488;
+        }
+
+        .check-intern {
+            color: #14B8A6;
+        }
+
+        /* Personal Plans Card (Slate/Navy) */
+        .card-personal {
+            border: 1px solid #CBD5E1;
+        }
+
+        .header-personal {
+            background-color: #F1F5F9;
+            color: #334155;
+        }
+
+        .icon-personal {
+            color: #475569;
+        }
+
+        .check-personal {
+            color: #64748B;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container" id="slideContainer">
+        <!-- Decor -->
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1 class="title">Recommendations &amp; Future Prospects</h1>
+                <p class="subtitle">Suggestions for improvement and personal career roadmap</p>
+            </div>
+            <div class="text-4xl text-blue-800 opacity-20">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+        </div>
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- 1. For The Organization -->
+            <div class="rec-card card-org">
+                <div class="card-header header-org">
+                    <div class="card-icon-wrapper icon-org">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <h2 class="card-title-text">For The Organization</h2>
+                </div>
+                <div class="card-body">
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-org"></i>
+                        <p class="item-text"><strong>Career Growth:</strong> Define clear development paths to motivate
+                            long-term commitment.</p>
+                    </div>
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-org"></i>
+                        <p class="item-text"><strong>Remuneration:</strong> Implement competitive pay structures to
+                            retain talent.</p>
+                    </div>
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-org"></i>
+                        <p class="item-text"><strong>Environment:</strong> Foster a supportive culture that encourages
+                            innovation.</p>
+                    </div>
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-org"></i>
+                        <p class="item-text"><strong>Onboarding:</strong> Structured training for new hires on company
+                            tools &amp; stack.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- 2. For Future Interns -->
+            <div class="rec-card card-intern">
+                <div class="card-header header-intern">
+                    <div class="card-icon-wrapper icon-intern">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <h2 class="card-title-text">For Future Interns</h2>
+                </div>
+                <div class="card-body">
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-intern"></i>
+                        <p class="item-text"><strong>Preparation:</strong> Master Flutter basics (Widgets, State,
+                            Navigation) beforehand.</p>
+                    </div>
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-intern"></i>
+                        <p class="item-text"><strong>Version Control:</strong> Practice Git workflow to avoid
+                            collaboration conflicts.</p>
+                    </div>
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-intern"></i>
+                        <p class="item-text"><strong>Documentation:</strong> Read official docs instead of relying
+                            solely on tutorials.</p>
+                    </div>
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-intern"></i>
+                        <p class="item-text"><strong>Proactivity:</strong> Ask questions early and manage time
+                            effectively.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- 3. Personal Next Steps -->
+            <div class="rec-card card-personal">
+                <div class="card-header header-personal">
+                    <div class="card-icon-wrapper icon-personal">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <h2 class="card-title-text">Personal Next Steps</h2>
+                </div>
+                <div class="card-body">
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-personal"></i>
+                        <p class="item-text"><strong>Advanced Tech:</strong> Deepen knowledge of API integration and
+                            Automated Testing.</p>
+                    </div>
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-personal"></i>
+                        <p class="item-text"><strong>State Management:</strong> Master advanced state management
+                            techniques.</p>
+                    </div>
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-personal"></i>
+                        <p class="item-text"><strong>Production Ready:</strong> Build and deploy scalable,
+                            production-grade apps.</p>
+                    </div>
+                    <div class="list-item">
+                        <i class="fa-solid fa-circle-check check-icon check-personal"></i>
+                        <p class="item-text"><strong>UI/UX Mastery:</strong> Refine design craft for seamless user
+                            experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Trigger slide-in animation on load
+        window.addEventListener('load', () => {
+            document.getElementById('slideContainer').classList.add('slide-in');
+        });
+
+        document.addEventListener('keydown', function (event) {
+            const container = document.getElementById('slideContainer');
+
+            // Check for Right Arrow key (Next Page)
+            if (event.key === 'ArrowRight') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-left');
+
+                setTimeout(() => {
+                    window.location.href = 'page10.html'; // Assuming page 10 exists
+                }, 600);
+            }
+
+            // Check for Left Arrow key (Previous Page)
+            if (event.key === 'ArrowLeft') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-right');
+
+                setTimeout(() => {
+                    window.location.href = 'page8.html';
+                }, 600);
+            }
+        });
+    </script>
+</body>
+
+</html>

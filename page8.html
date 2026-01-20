@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Learning Outcomes &amp; Skills Developed</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            padding: 2.5rem 4rem;
+            box-sizing: border-box;
+            position: relative;
+            transition: transform 0.6s ease-in-out;
+            transform: translateX(100%);
+            /* Start from the right for slide-in */
+        }
+
+        /* Class to slide into view */
+        .slide-in {
+            transform: translateX(0);
+        }
+
+        /* Class to slide out to the left */
+        .slide-out-left {
+            transform: translateX(-100%);
+        }
+
+        /* Class to slide out to the right (going back) */
+        .slide-out-right {
+            transform: translateX(100%);
+        }
+
+        /* Decorative Background */
+        .bg-decor {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.03;
+            color: #02569B;
+        }
+
+        .decor-1 {
+            top: -50px;
+            right: -50px;
+            font-size: 400px;
+        }
+
+        .decor-2 {
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #02569B 0%, #03DAC6 100%);
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 2rem;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 1rem;
+        }
+
+        .title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            color: #64748B;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Main Content Layout */
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            gap: 1.5rem;
+            z-index: 10;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        /* Cards */
+        .skill-panel {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            border: 1px solid #E2E8F0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed #E2E8F0;
+        }
+
+        .panel-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-right: 1rem;
+        }
+
+        .panel-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1E293B;
+            margin: 0;
+        }
+
+        /* Technical Grid */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            overflow-y: auto;
+        }
+
+        .tech-item {
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(2, 86, 155, 0.1);
+        }
+
+        .tech-icon-box {
+            width: 36px;
+            height: 36px;
+            background: white;
+            border-radius: 8px;
+            color: #02569B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .tech-text h4 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .tech-text p {
+            margin: 0.2rem 0 0 0;
+            font-size: 0.8rem;
+            color: #64748B;
+        }
+
+        /* Professional List */
+        .prof-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .prof-item {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            background: #F0FDFA;
+            border-left: 4px solid #0D9488;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+
+        .prof-item i {
+            color: #0F766E;
+            margin-right: 1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .prof-text {
+            color: #334155;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Impact Section */
+        .impact-section {
+            background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+            border-radius: 1rem;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .impact-content {
+            flex: 1;
+        }
+
+        .impact-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #38BDF8;
+            /* Light Blue */
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .impact-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #E2E8F0;
+            margin: 0;
+        }
+
+        .impact-icon {
+            font-size: 3rem;
+            color: #38BDF8;
+            opacity: 0.2;
+            margin-left: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container" id="slideContainer">
+        <!-- Decor -->
+        <div class="bg-decor decor-1">
+            <i class="fa-brands fa-flutter"></i>
+        </div>
+        <div class="bg-decor decor-2"></div>
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1 class="title">Learning Outcomes &amp; Skills Developed</h1>
+                <p class="subtitle">Key technical competencies and professional growth achieved</p>
+            </div>
+            <div class="text-4xl text-blue-800 opacity-20">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+        </div>
+        <!-- Content -->
+        <div class="content-wrapper">
+            <div class="skills-grid">
+                <!-- Technical Skills (Left) -->
+                <div class="skill-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon bg-blue-100 text-blue-700">
+                            <i class="fa-solid fa-code"></i>
+                        </div>
+                        <h2 class="panel-title">Technical Proficiency</h2>
+                    </div>
+                    <div class="tech-grid">
+                        <!-- Flutter UI -->
+                        <div class="tech-item">
+                            <div class="tech-icon-box">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <div class="tech-text">
+                                <h4>Flutter UI &amp; Layouts</h4>
+                                <p>Responsive widgets &amp; design</p>
+                            </div>
+                        </div>
+                        <!-- State Management -->
+                        <div class="tech-item">
+                            <div class="tech-icon-box">
+                                <i class="fa-solid fa-sitemap"></i>
+                            </div>
+                            <div class="tech-text">
+                                <h4>State Management</h4>
+                                <p>BLoC pattern implementation</p>
+                            </div>
+                        </div>
+                        <!-- Architecture -->
+                        <div class="tech-item">
+                            <div class="tech-icon-box">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div class="tech-text">
+                                <h4>Clean Architecture</h4>
+                                <p>Scalable code structure</p>
+                            </div>
+                        </div>
+                        <!-- Firebase -->
+                        <div class="tech-item">
+                            <div class="tech-icon-box">
+                                <i class="fa-solid fa-fire"></i>
+                            </div>
+                            <div class="tech-text">
+                                <h4>Firebase Auth</h4>
+                                <p>Secure backend integration</p>
+                            </div>
+                        </div>
+                        <!-- Version Control -->
+                        <div class="tech-item">
+                            <div class="tech-icon-box">
+                                <i class="fa-brands fa-git-alt"></i>
+                            </div>
+                            <div class="tech-text">
+                                <h4>Git &amp; Version Control</h4>
+                                <p>Code collaboration flow</p>
+                            </div>
+                        </div>
+                        <!-- Deployment -->
+                        <div class="tech-item">
+                            <div class="tech-icon-box">
+                                <i class="fa-solid fa-rocket"></i>
+                            </div>
+                            <div class="tech-text">
+                                <h4>App Deployment</h4>
+                                <p>Play Store &amp; iOS Setup</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Professional Skills (Right) -->
+                <div class="skill-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon bg-teal-100 text-teal-700">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h2 class="panel-title">Professional Growth</h2>
+                    </div>
+                    <div class="prof-list">
+                        <div class="prof-item">
+                            <i class="fa-solid fa-comments"></i>
+                            <span class="prof-text">Effective Communication</span>
+                        </div>
+                        <div class="prof-item">
+                            <i class="fa-solid fa-users"></i>
+                            <span class="prof-text">Team Collaboration</span>
+                        </div>
+                        <div class="prof-item">
+                            <i class="fa-solid fa-clock"></i>
+                            <span class="prof-text">Time Management</span>
+                        </div>
+                        <div class="prof-item">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i>
+                            <span class="prof-text">Analytical Problem Solving</span>
+                        </div>
+                        <div class="prof-item">
+                            <i class="fa-solid fa-file-circle-check"></i>
+                            <span class="prof-text">Attention to Detail</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Impact Statement -->
+            <div class="impact-section">
+                <div class="impact-content">
+                    <div class="impact-title">Career Impact</div>
+                    <p class="impact-text">
+                        Successfully bridged the gap between academic theory and professional application. The
+                        internship solidified my confidence in mobile development and prepared me for a career in
+                        building scalable Flutter applications.
+                    </p>
+                </div>
+                <div class="impact-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Trigger slide-in animation on load
+        window.addEventListener('load', () => {
+            document.getElementById('slideContainer').classList.add('slide-in');
+        });
+
+        document.addEventListener('keydown', function (event) {
+            const container = document.getElementById('slideContainer');
+
+            // Check for Right Arrow key (Next Page)
+            if (event.key === 'ArrowRight') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-left');
+
+                setTimeout(() => {
+                    window.location.href = 'page9.html'; // Assuming page 9 exists or will be created
+                }, 600);
+            }
+
+            // Check for Left Arrow key (Previous Page)
+            if (event.key === 'ArrowLeft') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-right');
+
+                setTimeout(() => {
+                    window.location.href = 'page7.html';
+                }, 600);
+            }
+        });
+    </script>
+</body>
+
+</html>

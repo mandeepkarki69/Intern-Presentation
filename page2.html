@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Introduction - Internship Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            position: relative;
+            background: white;
+            overflow: hidden;
+            transition: transform 0.6s ease-in-out;
+            transform: translateX(100%);
+            /* Start from the right for slide-in */
+        }
+
+        /* Class to slide into view */
+        .slide-in {
+            transform: translateX(0);
+        }
+
+        /* Class to slide out to the left */
+        .slide-out-left {
+            transform: translateX(-100%);
+        }
+
+        /* Class to slide out to the right (going back) */
+        .slide-out-right {
+            transform: translateX(100%);
+        }
+
+        .content-wrapper {
+            width: 100%;
+            height: 100%;
+            padding: 60px 80px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .header-section {
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #E2E8F0;
+            padding-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+        }
+
+        .section-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            color: #64748B;
+            font-weight: 500;
+        }
+
+        .content-body {
+            display: flex;
+            flex: 1;
+            gap: 60px;
+        }
+
+        .left-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .right-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #F0F9FF;
+            /* Light blue tint */
+            border-radius: 1.5rem;
+            padding: 2.5rem;
+            position: relative;
+            border: 1px solid #BAE6FD;
+        }
+
+        .intro-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #334155;
+            margin-bottom: 2rem;
+        }
+
+        .highlight-card {
+            background: white;
+            border-left: 6px solid #02569B;
+            /* Flutter Blue */
+            padding: 1.5rem;
+            border-radius: 0 0.75rem 0.75rem 0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            background: #E0F2FE;
+            color: #02569B;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .tools-row {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: auto;
+            flex-wrap: wrap;
+        }
+
+        .tool-chip {
+            background: white;
+            border: 1px solid #E2E8F0;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .tool-chip i {
+            margin-right: 0.5rem;
+            color: #02569B;
+        }
+
+        /* Decorative Background Elements */
+        .bg-shape-1 {
+            position: absolute;
+            top: -100px;
+            right: -50px;
+            width: 400px;
+            height: 400px;
+            background-color: #F1F5F9;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .bg-shape-2 {
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 300px;
+            height: 300px;
+            border: 40px solid #F8FAFC;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .blue-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #03DAC6;
+            /* Flutter Teal */
+            border-radius: 50%;
+            margin-right: 12px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container" id="slideContainer">
+        <!-- Background Decoration -->
+        <div class="bg-shape-1"></div>
+        <div class="bg-shape-2"></div>
+        <div class="content-wrapper">
+            <!-- Header -->
+            <div class="header-section">
+                <div>
+                    <h1 class="section-title">Introduction</h1>
+                    <p class="section-subtitle">Bridging academic theory with professional practice</p>
+                </div>
+                <div class="text-5xl text-blue-100">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+            </div>
+            <div class="content-body">
+                <!-- Left Column: Narrative -->
+                <div class="left-column">
+                    <div class="intro-text">
+                        <p>This internship report documents my 8-week journey as a <strong>Flutter Application
+                                Developer</strong> at Websoft Technology Pvt. Ltd.</p>
+                        <p class="mt-4">As a partial fulfillment for the Bachelor of Computer Application (BCA) degree
+                            at Pokhara University, this program served as a vital bridge between academic concepts and
+                            industry requirements.</p>
+                    </div>
+                    <div class="highlight-card">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">My Role</h3>
+                        <p class="text-gray-600">Frontend Developer focusing on building cross-platform mobile
+                            applications using Flutter &amp; Dart.</p>
+                    </div>
+                    <div class="mt-4">
+                        <h4 class="text-sm uppercase tracking-wider text-gray-500 font-bold mb-3">Key Outcomes</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <div class="blue-dot"></div>
+                                <p class="text-gray-700">Practical exposure to professional development workflows</p>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="blue-dot"></div>
+                                <p class="text-gray-700">Enhanced collaboration skills within an agile team</p>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="blue-dot"></div>
+                                <p class="text-gray-700">Understanding of industry-standard coding practices</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Right Column: Focus & Tools -->
+                <div class="right-column">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6 border-b border-blue-200 pb-2">Technical Focus</h3>
+                    <div class="feature-grid">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                            <div>
+                                <p class="font-bold text-gray-800">Responsive UI</p>
+                                <p class="text-sm text-gray-600">Adaptive layouts</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div>
+                            <div>
+                                <p class="font-bold text-gray-800">Components</p>
+                                <p class="text-sm text-gray-600">Reusable widgets</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-route"></i></div>
+                            <div>
+                                <p class="font-bold text-gray-800">Navigation</p>
+                                <p class="text-sm text-gray-600">Routing &amp; flow</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fa-solid fa-server"></i></div>
+                            <div>
+                                <p class="font-bold text-gray-800">API Basics</p>
+                                <p class="text-sm text-gray-600">Data integration</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-auto">
+                        <h4 class="text-sm uppercase tracking-wider text-gray-500 font-bold mb-3">Tools &amp;
+                            Technologies</h4>
+                        <div class="tools-row">
+                            <div class="tool-chip"><i class="fa-brands fa-flutter"></i> Flutter</div>
+                            <div class="tool-chip"><i class="fa-solid fa-code"></i> Dart</div>
+                            <div class="tool-chip"><i class="fa-solid fa-laptop-code"></i> VS Code</div>
+                            <div class="tool-chip"><i class="fa-brands fa-android"></i> Android Studio</div>
+                            <div class="tool-chip"><i class="fa-brands fa-figma"></i> Figma</div>
+                            <div class="tool-chip"><i class="fa-brands fa-git-alt"></i> Git</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Trigger slide-in animation on load
+        window.addEventListener('load', () => {
+            document.getElementById('slideContainer').classList.add('slide-in');
+        });
+
+        document.addEventListener('keydown', function (event) {
+            const container = document.getElementById('slideContainer');
+
+            // Check for Right Arrow key (Next Page)
+            if (event.key === 'ArrowRight') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-left');
+
+                setTimeout(() => {
+                    window.location.href = 'page3.html'; // Assuming page 3 exists or will be created
+                }, 600);
+            }
+
+            // Check for Left Arrow key (Previous Page)
+            if (event.key === 'ArrowLeft') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-right');
+
+                setTimeout(() => {
+                    window.location.href = 'page1.html';
+                }, 600);
+            }
+        });
+    </script>
+</body>
+
+</html>

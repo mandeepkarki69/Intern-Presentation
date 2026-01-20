@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Thank You - Internship Report</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            background: white;
+            position: relative;
+            transition: transform 0.6s ease-in-out;
+            transform: translateX(100%);
+            /* Start from the right for slide-in */
+        }
+
+        /* Class to slide into view */
+        .slide-in {
+            transform: translateX(0);
+        }
+
+        /* Class to slide out to the right (going back) */
+        .slide-out-right {
+            transform: translateX(100%);
+        }
+
+        /* Decorative Background */
+        .decor-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: #E0F2FE;
+            top: -100px;
+            left: -100px;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: #F0FDFA;
+            bottom: -50px;
+            right: -50px;
+        }
+
+        .content-box {
+            z-index: 10;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .main-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: #0F172A;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #02569B 0%, #03DAC6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sub-title {
+            font-size: 1.5rem;
+            color: #64748B;
+            font-weight: 400;
+            margin-bottom: 3rem;
+        }
+
+        .questions-box {
+            background: white;
+            border: 1px solid #E2E8F0;
+            padding: 2rem 4rem;
+            border-radius: 2rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            display: inline-block;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .q-icon {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: #02569B;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 4px solid white;
+        }
+
+        .q-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .contact-pill {
+            display: flex;
+            align-items: center;
+            background: #F1F5F9;
+            padding: 0.75rem 1.5rem;
+            border-radius: 2rem;
+            color: #475569;
+            font-weight: 500;
+            border: 1px solid #E2E8F0;
+        }
+
+        .contact-pill i {
+            margin-right: 0.75rem;
+            color: #02569B;
+        }
+
+        /* End Mark */
+        .end-mark {
+            margin-top: 3rem;
+            color: #CBD5E1;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container" id="slideContainer">
+        <!-- Decor -->
+        <div class="decor-blob blob-1"></div>
+        <div class="decor-blob blob-2"></div>
+        <div class="content-box">
+            <h1 class="main-title">Thank You!</h1>
+            <p class="sub-title">For your time and attention.</p>
+            <!-- Questions Section -->
+            <div class="questions-box">
+                <div class="q-icon">
+                    <i class="fa-solid fa-question"></i>
+                </div>
+                <div class="q-text">Any Questions?</div>
+            </div>
+            <!-- Contact Info -->
+            <div class="contact-info">
+                <div class="contact-pill">
+                    <i class="fa-solid fa-user"></i>
+                    Mandip Karki
+                </div>
+                <div class="contact-pill">
+                    <i class="fa-solid fa-code"></i>
+                    Flutter Developer
+                </div>
+                <div class="contact-pill">
+                    <i class="fa-solid fa-envelope"></i>
+                    karkimandeep21@gmail.com
+                </div>
+            </div>
+            <div class="end-mark">
+                - End of Report -
+            </div>
+        </div>
+    </div>
+    <script>
+        // Trigger slide-in animation on load
+        window.addEventListener('load', () => {
+            document.getElementById('slideContainer').classList.add('slide-in');
+        });
+
+        document.addEventListener('keydown', function (event) {
+            // Block Right Arrow (Last Slide)
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+                // Optional: Shake effect or visual feedback that it's the end
+                return;
+            }
+
+            // Left Arrow (Previous Page)
+            if (event.key === 'ArrowLeft') {
+                const container = document.getElementById('slideContainer');
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-right');
+
+                setTimeout(() => {
+                    window.location.href = 'page9.html';
+                }, 600);
+            }
+        });
+    </script>
+</body>
+
+</html>

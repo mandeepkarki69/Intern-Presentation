@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Weekly Work Summary</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            padding: 2.5rem 4rem;
+            box-sizing: border-box;
+            position: relative;
+            transition: transform 0.6s ease-in-out;
+            transform: translateX(100%);
+            /* Start from the right for slide-in */
+        }
+
+        /* Class to slide into view */
+        .slide-in {
+            transform: translateX(0);
+        }
+
+        /* Class to slide out to the left */
+        .slide-out-left {
+            transform: translateX(-100%);
+        }
+
+        /* Class to slide out to the right (going back) */
+        .slide-out-right {
+            transform: translateX(100%);
+        }
+
+        /* Decorative Background */
+        .bg-line {
+            position: absolute;
+            height: 4px;
+            background: #E2E8F0;
+            z-index: 0;
+            left: 4rem;
+            right: 4rem;
+            top: 50%;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 2rem;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 1rem;
+        }
+
+        .title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            color: #64748B;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Timeline Grid */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 1.5rem;
+            flex: 1;
+            z-index: 10;
+        }
+
+        .week-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 1rem;
+            padding: 1.25rem;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .week-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-color: #BAE6FD;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .week-badge {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            letter-spacing: 0.05em;
+        }
+
+        .badge-blue {
+            background: #E0F2FE;
+            color: #0284C7;
+        }
+
+        .badge-teal {
+            background: #CCFBF1;
+            color: #0F766E;
+        }
+
+        .icon-circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .icon-blue {
+            background: #F0F9FF;
+            color: #02569B;
+        }
+
+        .icon-teal {
+            background: #F0FDFA;
+            color: #0D9488;
+        }
+
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #334155;
+            margin: 0 0 0.5rem 0;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 0.85rem;
+            color: #64748B;
+            margin: 0;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        /* Connecting lines logic visualization */
+        .timeline-connector {
+            position: absolute;
+            background: #CBD5E1;
+            z-index: -1;
+        }
+
+        /* Row 1 connector */
+        .conn-row-1 {
+            top: 50%;
+            left: 100%;
+            width: 1.5rem;
+            height: 2px;
+            transform: translateY(-50%);
+        }
+
+        /* Dashed divider between phases */
+        .phase-divider {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 95%;
+            height: 0;
+            border-top: 2px dashed #CBD5E1;
+            z-index: 0;
+            display: none;
+            /* Hidden, using grid gap instead */
+        }
+
+        /* Progress Number */
+        .step-number {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #F1F5F9;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Custom scrollbar for overflow safety */
+        .content-scroll {
+            overflow-y: auto;
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container" id="slideContainer">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1 class="title">Weekly Work Summary</h1>
+                <p class="subtitle">8-week progression from fundamentals to deployment</p>
+            </div>
+            <div class="text-4xl text-blue-800 opacity-20">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+        </div>
+        <!-- Timeline Grid -->
+        <div class="timeline-grid">
+            <!-- Week 1 -->
+            <div class="week-card" style="border-top: 4px solid #02569B;">
+                <div class="card-top">
+                    <span class="week-badge badge-blue">Week 1</span>
+                    <div class="icon-circle icon-blue"><i class="fa-solid fa-pen-ruler"></i></div>
+                </div>
+                <h3 class="card-title">UI Design &amp; Setup</h3>
+                <p class="card-desc">Familiarized with UI workflow. Converted Figma designs into functional Flutter
+                    widgets and layout structures.</p>
+                <div class="step-number">01</div>
+            </div>
+            <!-- Week 2 -->
+            <div class="week-card" style="border-top: 4px solid #0277BD;">
+                <div class="card-top">
+                    <span class="week-badge badge-blue">Week 2</span>
+                    <div class="icon-circle icon-blue"><i class="fa-solid fa-mobile-screen"></i></div>
+                </div>
+                <h3 class="card-title">State &amp; Responsiveness</h3>
+                <p class="card-desc">Focused on application data flow, state management techniques, and ensuring
+                    responsiveness across devices.</p>
+                <div class="step-number">02</div>
+            </div>
+            <!-- Week 3 -->
+            <div class="week-card" style="border-top: 4px solid #0288D1;">
+                <div class="card-top">
+                    <span class="week-badge badge-blue">Week 3</span>
+                    <div class="icon-circle icon-blue"><i class="fa-solid fa-network-wired"></i></div>
+                </div>
+                <h3 class="card-title">API Integration</h3>
+                <p class="card-desc">Learned API concepts, handling HTTP requests, and displaying external data fetched
+                    from backend services.</p>
+                <div class="step-number">03</div>
+            </div>
+            <!-- Week 4 -->
+            <div class="week-card" style="border-top: 4px solid #039BE5;">
+                <div class="card-top">
+                    <span class="week-badge badge-blue">Week 4</span>
+                    <div class="icon-circle icon-blue"><i class="fa-solid fa-box-open"></i></div>
+                </div>
+                <h3 class="card-title">Package Integration</h3>
+                <p class="card-desc">Researched and integrated essential third-party Flutter packages to extend app
+                    functionality and features.</p>
+                <div class="step-number">04</div>
+            </div>
+            <!-- Week 5 -->
+            <div class="week-card" style="border-top: 4px solid #00695C;">
+                <div class="card-top">
+                    <span class="week-badge badge-teal">Week 5</span>
+                    <div class="icon-circle icon-teal"><i class="fa-solid fa-people-arrows"></i></div>
+                </div>
+                <h3 class="card-title">Live Project</h3>
+                <p class="card-desc">Contributed to "Connect with Friends" dating app. Built frontend screens and
+                    implemented UI/UX components.</p>
+                <div class="step-number">05</div>
+            </div>
+            <!-- Week 6 -->
+            <div class="week-card" style="border-top: 4px solid #00796B;">
+                <div class="card-top">
+                    <span class="week-badge badge-teal">Week 6</span>
+                    <div class="icon-circle icon-teal"><i class="fa-brands fa-apple"></i></div>
+                </div>
+                <h3 class="card-title">iOS Configuration</h3>
+                <p class="card-desc">Shifted focus to iOS development. Configured platform-specific settings and
+                    optimized app for Apple ecosystem.</p>
+                <div class="step-number">06</div>
+            </div>
+            <!-- Week 7 -->
+            <div class="week-card" style="border-top: 4px solid #00897B;">
+                <div class="card-top">
+                    <span class="week-badge badge-teal">Week 7</span>
+                    <div class="icon-circle icon-teal"><i class="fa-brands fa-google-play"></i></div>
+                </div>
+                <h3 class="card-title">Android Deployment</h3>
+                <p class="card-desc">Prepared application for Google Play Store. Managed signing keys, build settings,
+                    and submission guidelines.</p>
+                <div class="step-number">07</div>
+            </div>
+            <!-- Week 8 -->
+            <div class="week-card" style="border-top: 4px solid #4DB6AC;">
+                <div class="card-top">
+                    <span class="week-badge badge-teal">Week 8</span>
+                    <div class="icon-circle icon-teal"><i class="fa-solid fa-rocket"></i></div>
+                </div>
+                <h3 class="card-title">iOS Release &amp; CI/CD</h3>
+                <p class="card-desc">Completed deployment cycle with iOS submission. Explored CI/CD pipelines for
+                    automated testing and distribution.</p>
+                <div class="step-number">08</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Trigger slide-in animation on load
+        window.addEventListener('load', () => {
+            document.getElementById('slideContainer').classList.add('slide-in');
+        });
+
+        document.addEventListener('keydown', function (event) {
+            const container = document.getElementById('slideContainer');
+
+            // Check for Right Arrow key (Next Page)
+            if (event.key === 'ArrowRight') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-left');
+
+                setTimeout(() => {
+                    window.location.href = 'page7.html'; // Assuming page 7 exists or will be created
+                }, 600);
+            }
+
+            // Check for Left Arrow key (Previous Page)
+            if (event.key === 'ArrowLeft') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-right');
+
+                setTimeout(() => {
+                    window.location.href = 'page5.html';
+                }, 600);
+            }
+        });
+    </script>
+</body>
+
+</html>

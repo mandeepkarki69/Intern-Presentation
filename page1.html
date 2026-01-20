@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Internship Report Title Slide</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <style>
+        @import url("https://www.genspark.ai/image_placeholder.png");
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #F3F4F6;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            position: relative;
+            background: white;
+            overflow: hidden;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        /* Transition class for exiting the page */
+        .slide-out {
+            transform: translateX(-100%);
+        }
+
+        .left-panel {
+            width: 40%;
+            background-color: #02569B;
+            /* Flutter Dark Blue */
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .right-panel {
+            width: 60%;
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 4rem;
+            position: relative;
+        }
+
+        /* Decorative shapes mimicking Flutter logo vibe */
+        .shape-2 {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            width: 100px;
+            height: 100px;
+            background-color: #E0F2FE;
+            /* Light Blue */
+            transform: rotate(45deg);
+        }
+
+        .flutter-accent {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+        }
+
+        /* Abstract shapes on the right */
+        .tri-1 {
+            border-width: 0 0 150px 150px;
+            border-color: transparent transparent #E1F5FE transparent;
+            top: 0;
+            right: 0;
+        }
+
+        .info-card {
+            border-left: 4px solid #0175C2;
+            padding-left: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container" id="slideContainer">
+        <!-- Left Panel: Title and Core Topic -->
+        <div class="left-panel">
+            <div class="mb-6">
+                <!-- Using FontAwesome icon as a placeholder logo -->
+                <div class="text-6xl text-blue-300 mb-6">
+                    <i class="fa-brands fa-flutter"></i>
+                </div>
+                <p class="text-blue-200 uppercase tracking-widest font-semibold text-sm mb-2">Internship Report</p>
+                <h1 class="text-5xl font-bold mb-4 text-white">Flutter Application Developer</h1>
+                <p class="text-blue-100 text-lg opacity-90">A comprehensive report on mobile application development and
+                    professional growth.</p>
+            </div>
+            <div class="mt-auto">
+                <p class="text-blue-200 text-sm font-medium">Submission Date</p>
+                <p class="text-white text-xl font-semibold">January 20, 2026</p>
+            </div>
+            <!-- Background subtle pattern for left panel -->
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none"
+                style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 20px 20px;">
+            </div>
+        </div>
+        <!-- Right Panel: Student, Company, University Details -->
+        <div class="right-panel">
+            <div class="flutter-accent">
+                <div class="triangle tri-1"></div>
+                <div class="shape-2 rounded-xl"></div>
+            </div>
+            <div class="relative z-10">
+                <!-- Submitted By -->
+                <div class="info-card">
+                    <p class="text-gray-500 uppercase text-xs font-bold tracking-wider mb-1">Submitted By</p>
+                    <h2 class="text-3xl font-bold text-gray-800 mb-1">Mandip Karki</h2>
+                    <p class="text-gray-600 font-medium">PU Reg No: 2022-1-53-0127</p>
+                    <p class="text-gray-600">BCA 7th Semester</p>
+                </div>
+                <!-- Submitted To (University) -->
+                <div class="info-card" style="border-left-color: #03DAC6;">
+                    <p class="text-gray-500 uppercase text-xs font-bold tracking-wider mb-1">Submitted To</p>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">La Grandee International College</h3>
+                    <p class="text-gray-600 text-sm">Affiliated to Pokhara University</p>
+                    <p class="text-gray-600 text-sm">Simalchaur-8, Pokhara, Nepal</p>
+                </div>
+                <!-- Internship Company -->
+                <div class="info-card" style="border-left-color: #02569B;">
+                    <p class="text-gray-500 uppercase text-xs font-bold tracking-wider mb-1">Internship At</p>
+                    <div class="flex items-center mb-1">
+                        <div class="w-8 h-8 bg-blue-100 rounded-md flex items-center justify-center mr-3 text-blue-600">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Websoft Technology Pvt. Ltd</h3>
+                    </div>
+                    <p class="text-gray-600 text-sm ml-11">Sirjanachowk-8, Pokhara</p>
+                    <p class="text-gray-600 text-sm ml-11">Role: Flutter Frontend Developer</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('keydown', function (event) {
+            // Check for Right Arrow key
+            if (event.key === 'ArrowRight') {
+                const container = document.getElementById('slideContainer');
+
+                // Add slide-out class
+                container.classList.add('slide-out');
+
+                // Wait for transition to complete then navigate
+                setTimeout(() => {
+                    window.location.href = 'page2.html';
+                }, 600); // Matches the css transition time
+            }
+        });
+    </script>
+
+</body>
+
+</html>

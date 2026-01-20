@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Work Performed &amp; Responsibilities</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            padding: 3rem 4rem;
+            box-sizing: border-box;
+            position: relative;
+            transition: transform 0.6s ease-in-out;
+            transform: translateX(100%);
+            /* Start from the right for slide-in */
+        }
+
+        /* Class to slide into view */
+        .slide-in {
+            transform: translateX(0);
+        }
+
+        /* Class to slide out to the left */
+        .slide-out-left {
+            transform: translateX(-100%);
+        }
+
+        /* Class to slide out to the right (going back) */
+        .slide-out-right {
+            transform: translateX(100%);
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 2rem;
+            z-index: 10;
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0;
+        }
+
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            color: #64748B;
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Two Column Layout */
+        .content-wrapper {
+            display: flex;
+            gap: 3rem;
+            flex: 1;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        /* Left Column: Responsibilities */
+        .left-col {
+            flex: 0.8;
+            background-color: #F0F9FF;
+            /* Light Blue Background */
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid #BAE6FD;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-right: 1rem;
+        }
+
+        .icon-blue {
+            background-color: #02569B;
+            color: white;
+        }
+
+        .icon-teal {
+            background-color: #03DAC6;
+            color: #004D40;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1E293B;
+            margin: 0;
+        }
+
+        .responsibility-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            overflow-y: auto;
+        }
+
+        .resp-item {
+            display: flex;
+            align-items: flex-start;
+            background: white;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .resp-icon {
+            color: #02569B;
+            margin-right: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .resp-text {
+            color: #475569;
+            font-size: 0.95rem;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        /* Right Column: Challenges & Solutions */
+        .right-col {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .challenge-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 0.75rem;
+            padding: 1rem 1.25rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .challenge-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border-color: #CBD5E1;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .challenge-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            color: #EF4444;
+            /* Red for challenge */
+            margin-right: 0.5rem;
+            background: #FEF2F2;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .solution-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            color: #059669;
+            /* Green for solution */
+            margin-right: 0.5rem;
+            background: #ECFDF5;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .card-title-text {
+            font-weight: 600;
+            color: #334155;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #64748B;
+        }
+
+        .challenge-row,
+        .solution-row {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .row-icon {
+            width: 20px;
+            margin-right: 8px;
+            text-align: center;
+        }
+
+        /* Decorative Elements */
+        .bg-shape {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.05;
+            color: #02569B;
+        }
+
+        .bg-1 {
+            bottom: -50px;
+            right: -50px;
+            font-size: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="slide-container" id="slideContainer">
+        <!-- Background Decoration -->
+        <div class="bg-shape bg-1">
+            <i class="fa-solid fa-code-branch"></i>
+        </div>
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1 class="title">Work Performed &amp; Responsibilities</h1>
+                <p class="subtitle">Daily duties and problem-solving approaches during the internship</p>
+            </div>
+            <div class="text-4xl text-blue-800 opacity-20">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+        </div>
+        <!-- Content Wrapper -->
+        <div class="content-wrapper">
+            <!-- Left Column: Responsibilities -->
+            <div class="left-col">
+                <div class="section-header">
+                    <div class="section-icon icon-blue">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h2 class="section-title">Key Responsibilities</h2>
+                </div>
+                <div class="responsibility-list">
+                    <div class="resp-item">
+                        <i class="fa-solid fa-palette resp-icon"></i>
+                        <p class="resp-text">Design and build responsive, reusable, and user-friendly UI components
+                            using Flutter widgets.</p>
+                    </div>
+                    <div class="resp-item">
+                        <i class="fa-solid fa-sitemap resp-icon"></i>
+                        <p class="resp-text">Implement layouts, navigation flows, and interactive elements for seamless
+                            user experience.</p>
+                    </div>
+                    <div class="resp-item">
+                        <i class="fa-solid fa-database resp-icon"></i>
+                        <p class="resp-text">Learn API integration concepts and prepare data fetching logic for backend
+                            communication.</p>
+                    </div>
+                    <div class="resp-item">
+                        <i class="fa-solid fa-code resp-icon"></i>
+                        <p class="resp-text">Write clean, efficient, and maintainable Dart code adhering to project
+                            standards.</p>
+                    </div>
+                    <div class="resp-item">
+                        <i class="fa-solid fa-users resp-icon"></i>
+                        <p class="resp-text">Collaborate with senior developers to understand workflows and application
+                            architecture.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Right Column: Challenges & Solutions -->
+            <div class="right-col">
+                <div class="section-header" style="border-bottom-color: #E2E8F0; margin-bottom: 0.5rem;">
+                    <div class="section-icon icon-teal">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h2 class="section-title">Challenges &amp; Solutions</h2>
+                </div>
+                <!-- Challenge 1 -->
+                <div class="challenge-card">
+                    <div class="card-header">
+                        <h3 class="card-title-text">Adapting to Environment</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="challenge-row">
+                            <span class="challenge-label">Challenge</span>
+                            <p style="margin: 0;">Unfamiliar with team workflow and development practices initially.</p>
+                        </div>
+                        <div class="solution-row">
+                            <span class="solution-label">Solution</span>
+                            <p style="margin: 0;">Active mentorship, observing senior devs, and asking questions.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Challenge 2 -->
+                <div class="challenge-card">
+                    <div class="card-header">
+                        <h3 class="card-title-text">Learning Curve (Flutter/BLoC)</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="challenge-row">
+                            <span class="challenge-label">Challenge</span>
+                            <p style="margin: 0;">State management concepts and advanced widget usage were new.</p>
+                        </div>
+                        <div class="solution-row">
+                            <span class="solution-label">Solution</span>
+                            <p style="margin: 0;">Dedicated self-study, code reviews, and applying concepts in
+                                mini-projects.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Challenge 3 -->
+                <div class="challenge-card">
+                    <div class="card-header">
+                        <h3 class="card-title-text">Debugging &amp; State Issues</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="challenge-row">
+                            <span class="challenge-label">Challenge</span>
+                            <p style="margin: 0;">Fixing UI bugs and state inconsistencies in complex layouts.</p>
+                        </div>
+                        <div class="solution-row">
+                            <span class="solution-label">Solution</span>
+                            <p style="margin: 0;">Systematic debugging, using dev tools, and refactoring for better
+                                structure.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Challenge 4 -->
+                <div class="challenge-card">
+                    <div class="card-header">
+                        <h3 class="card-title-text">Time Management</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="challenge-row">
+                            <span class="challenge-label">Challenge</span>
+                            <p style="margin: 0;">Balancing learning new tech with strict project deadlines.</p>
+                        </div>
+                        <div class="solution-row">
+                            <span class="solution-label">Solution</span>
+                            <p style="margin: 0;">Prioritizing tasks, better planning, and communicating progress
+                                clearly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Trigger slide-in animation on load
+        window.addEventListener('load', () => {
+            document.getElementById('slideContainer').classList.add('slide-in');
+        });
+
+        document.addEventListener('keydown', function (event) {
+            const container = document.getElementById('slideContainer');
+
+            // Check for Right Arrow key (Next Page)
+            if (event.key === 'ArrowRight') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-left');
+
+                setTimeout(() => {
+                    window.location.href = 'page6.html'; // Assuming page 6 exists or will be created
+                }, 600);
+            }
+
+            // Check for Left Arrow key (Previous Page)
+            if (event.key === 'ArrowLeft') {
+                container.classList.remove('slide-in');
+                container.classList.add('slide-out-right');
+
+                setTimeout(() => {
+                    window.location.href = 'page4.html';
+                }, 600);
+            }
+        });
+    </script>
+</body>
+
+</html>
